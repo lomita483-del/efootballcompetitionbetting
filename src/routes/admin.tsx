@@ -98,6 +98,7 @@ import { TopBetsPanel } from "@/components/admin/TopBetsPanel";
 import { TournamentAdminPanel } from "@/components/admin/TournamentAdminPanel";
 import { BrandingAdminPanel } from "@/components/admin/BrandingAdminPanel";
 import { WagersAdminPanel } from "@/components/admin/WagersAdminPanel";
+import { WithdrawalsPanel, LeaderboardAdminPanel, BetTrackerPanel, SettingsPanel, AttendancePanel, LiveScoreEditor } from "@/components/admin/AdminRecoveredPanels";
 const ServerMonitorPanel = lazy(() => import("@/components/admin/ServerMonitorPanel").then((module) => ({ default: module.ServerMonitorPanel })));
 import { seedLegacyUsers } from "@/lib/seed-users.functions";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
