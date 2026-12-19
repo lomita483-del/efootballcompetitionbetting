@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { loadStandings } from "@/lib/leaderboard";
 import { Card } from "@/components/ui/card";
@@ -12,7 +12,7 @@ function money(value: unknown) {
   return Number(value ?? 0).toLocaleString();
 }
 
-function Empty({ children }: { children: React.ReactNode }) {
+function Empty({ children }: { children: ReactNode }) {
   return <Card className="glass p-5 text-sm text-muted-foreground">{children}</Card>;
 }
 
@@ -22,7 +22,6 @@ export function WithdrawalsPanel() {
   const [profiles, setProfiles] = useState<Record<string, any>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
-  const { data: auth } = supabase.auth.getUser();
 
   async function load() {
     const { data, error } = await supabase.from("withdrawal_requests").select("*").order("created_at", { ascending: false }).limit(100);
@@ -44,6 +43,7 @@ export function WithdrawalsPanel() {
     const reason = (notes[row.id] ?? "").trim();
     if (!approve && !reason) { toast.error("Add a reason before denying this request."); return; }
     setBusy(row.id);
+    const { data: auth } = await supabase.auth.getUser();
     const userId = auth.user?.id;
     const { error } = await supabase.from("withdrawal_requests").update({
       status: approve ? "approved" : "denied",
