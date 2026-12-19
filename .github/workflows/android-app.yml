@@ -1,3 +1,4 @@
+# Re-run the standalone APK pipeline after the Vite/TanStack plugin configuration fix.
 name: Build standalone Android app
 
 on:
