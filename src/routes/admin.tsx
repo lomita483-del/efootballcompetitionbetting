@@ -97,7 +97,8 @@ import { CasinoHistoryPanel } from "@/components/admin/CasinoHistoryPanel";
 import { TopBetsPanel } from "@/components/admin/TopBetsPanel";
 import { TournamentAdminPanel } from "@/components/admin/TournamentAdminPanel";
 import { BrandingAdminPanel } from "@/components/admin/BrandingAdminPanel";
-import { WagersAdminPanel } from "@/components/admin/WagersAdminPanel";\nimport { ServerMonitorPanel } from "@/components/admin/ServerMonitorPanel";
+import { WagersAdminPanel } from "@/components/admin/WagersAdminPanel";
+import { ServerMonitorPanel } from "@/components/admin/ServerMonitorPanel";
 import { seedLegacyUsers } from "@/lib/seed-users.functions";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { loadStandings, type LbRow } from "@/lib/leaderboard";
@@ -300,7 +301,8 @@ export function AdminPage() {
             <TabsContent value="chat" className="mt-4"><ChatMonitorPanel /></TabsContent>
             <TabsContent value="notify" className="mt-4"><NotifyPanel /></TabsContent>
             <TabsContent value="audit" className="mt-4"><AuditPanel /></TabsContent>
-            {isAdmin && <TabsContent value="servermonitor" className="mt-4"><ServerMonitorPanel /></TabsContent>}\n            <TabsContent value="analytics" className="mt-4"><AnalyticsPanel /></TabsContent>
+            {isAdmin && <TabsContent value="servermonitor" className="mt-4"><ServerMonitorPanel /></TabsContent>}
+            <TabsContent value="analytics" className="mt-4"><AnalyticsPanel /></TabsContent>
             <TabsContent value="ads" className="mt-4 space-y-6"><PopupAdsAdminPanel /><div className="border-t border-border pt-6"><VideoAdsAdminPanel /></div></TabsContent>
             <TabsContent value="settings" className="mt-4"><SettingsPanel /></TabsContent>
             <TabsContent value="appupdates" className="mt-4"><AndroidAppUpdatesPanel /></TabsContent>
@@ -3828,7 +3830,8 @@ function setActiveTabFromAnalytics(_nav: any, _tab: string) {
 }
 
 const QUICK_ACTIONS: { i: any; l: string; t: string }[] = [
-  { i: Server, l: "Server Monitor", t: "servermonitor" },\n  { i: BarChart3, l: "Analytics", t: "analytics" },
+  { i: Server, l: "Server Monitor", t: "servermonitor" },
+  { i: BarChart3, l: "Analytics", t: "analytics" },
   { i: ImageIcon, l: "Ads Management", t: "ads" },
   { i: Eye, l: "User Experience", t: "ux" },
   { i: Users, l: "Users", t: "users" },
