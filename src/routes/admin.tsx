@@ -25,7 +25,7 @@ function exportMatchesCsv(list: any[]) {
 }
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Layout } from "@/components/Layout";
 import { ThemeToggleInline } from "@/components/ThemeToggle";
 import { Card } from "@/components/ui/card";
@@ -98,7 +98,7 @@ import { TopBetsPanel } from "@/components/admin/TopBetsPanel";
 import { TournamentAdminPanel } from "@/components/admin/TournamentAdminPanel";
 import { BrandingAdminPanel } from "@/components/admin/BrandingAdminPanel";
 import { WagersAdminPanel } from "@/components/admin/WagersAdminPanel";
-import { ServerMonitorPanel } from "@/components/admin/ServerMonitorPanel";
+const ServerMonitorPanel = lazy(() => import("@/components/admin/ServerMonitorPanel").then((module) => ({ default: module.ServerMonitorPanel })));
 import { seedLegacyUsers } from "@/lib/seed-users.functions";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { loadStandings, type LbRow } from "@/lib/leaderboard";
@@ -301,7 +301,7 @@ export function AdminPage() {
             <TabsContent value="chat" className="mt-4"><ChatMonitorPanel /></TabsContent>
             <TabsContent value="notify" className="mt-4"><NotifyPanel /></TabsContent>
             <TabsContent value="audit" className="mt-4"><AuditPanel /></TabsContent>
-            {isAdmin && <TabsContent value="servermonitor" className="mt-4"><ServerMonitorPanel /></TabsContent>}
+            {isAdmin && <TabsContent value="servermonitor" className="mt-4"><Suspense fallback={<Card className="glass-strong p-4 text-sm text-muted-foreground">Loading server monitor…</Card>}><ServerMonitorPanel /></Suspense></TabsContent>}
             <TabsContent value="analytics" className="mt-4"><AnalyticsPanel /></TabsContent>
             <TabsContent value="ads" className="mt-4 space-y-6"><PopupAdsAdminPanel /><div className="border-t border-border pt-6"><VideoAdsAdminPanel /></div></TabsContent>
             <TabsContent value="settings" className="mt-4"><SettingsPanel /></TabsContent>
