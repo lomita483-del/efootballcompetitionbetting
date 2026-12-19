@@ -8,7 +8,11 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 
 export default defineConfig({
-  plugins: [mcpPlugin()],
+  // Keep custom Vite plugins inside the wrapper's Vite extension so its
+  // built-in TanStack Start, React, Tailwind and Nitro plugins remain enabled.
+  vite: {
+    plugins: [mcpPlugin()],
+  },
   tanstackStart: {
     // The native Android build uses Nitro's static preset to generate the
     // shell directly into .output/public. Do not enable Start's separate
